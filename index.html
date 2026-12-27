@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#4E6231">
+<title>뭐먹지(what2eat) 개인정보처리방침</title>
+<meta name="description" content="뭐먹지(what2eat) Android 앱의 개인정보처리방침. 회원가입·로그인·운영 서버가 없으며, 찜한 메뉴와 설정은 휴대폰 안에만 저장됩니다.">
+<style>
+  :root {
+    --olive: #4E6231;
+    --olive-dark: #3B4A25;
+    --olive-soft: #EDF2E4;
+    --olive-line: #CFDAB9;
+    --ink: #1E2318;
+    --muted: #5A6352;
+    --faint: #7B8473;
+    --bg: #F7F8F3;
+    --card: #FFFFFF;
+    --line: #E0E5D6;
+    --warn-bg: #FBF4E2;
+    --warn-line: #E8D7A8;
+    --warn-ink: #5E4A12;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --olive: #9DB570;
+      --olive-dark: #B7CC8E;
+      --olive-soft: #232B1A;
+      --olive-line: #3A4A28;
+      --ink: #ECEFE6;
+      --muted: #B9C1AE;
+      --faint: #8F9884;
+      --bg: #12150F;
+      --card: #1A1F15;
+      --line: #2C3622;
+      --warn-bg: #2B2512;
+      --warn-line: #4D421F;
+      --warn-ink: #E3CE93;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.72;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  a { color: var(--olive); text-underline-offset: 3px; }
+  a:hover { color: var(--olive-dark); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.92em;
+    background: var(--olive-soft);
+    color: var(--ink);
+    padding: 1px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--olive-line);
+  }
+  header.hero {
+    background: var(--olive);
+    color: #FFFFFF;
+    padding: 34px 20px 30px;
+  }
+  @media (prefers-color-scheme: dark) {
+    header.hero { background: #263119; color: #ECEFE6; }
+  }
+  .hero-inner { max-width: 760px; margin: 0 auto; }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  .brand-mark {
+    display: inline-block;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #4E6231;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: none;
+  }
+  header.hero h1 {
+    margin: 14px 0 8px;
+    font-size: clamp(26px, 6vw, 36px);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 900;
+  }
+  .hero-sub { margin: 0; font-size: 15px; opacity: 0.92; }
+  .meta {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .meta li {
+    font-size: 13px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    white-space: nowrap;
+  }
+  .meta li strong { font-weight: 700; }
+  main { max-width: 760px; margin: 0 auto; padding: 22px 16px 40px; }
+  nav.toc {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 20px;
+  }
+  nav.toc h2 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--faint);
+    font-weight: 800;
+  }
+  nav.toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 16px;
+    counter-reset: toc;
+    font-size: 14.5px;
+  }
+  nav.toc li { counter-increment: toc; }
+  nav.toc li a { display: block; padding: 3px 0; text-decoration: none; color: var(--ink); }
+  nav.toc li a::before {
+    content: counter(toc) ". ";
+    color: var(--olive);
+    font-weight: 800;
+  }
+  nav.toc li a:hover { color: var(--olive); }
+  @media (max-width: 520px) {
+    nav.toc ol { grid-template-columns: 1fr; }
+  }
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 20px 18px;
+    margin: 0 0 16px;
+    scroll-margin-top: 12px;
+  }
+  section.card h2 {
+    margin: 0 0 12px;
+    font-size: 19px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    font-weight: 800;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  section.card h2 .num {
+    color: var(--olive);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+  section.card p { margin: 0 0 12px; }
+  section.card p:last-child { margin-bottom: 0; }
+  section.card ul, section.card ol { margin: 0 0 12px; padding-left: 1.25em; }
+  section.card li { margin: 6px 0; }
+  section.card li:last-child { margin-bottom: 0; }
+  section.card ul li::marker { color: var(--olive); }
+  section.card ol li::marker { color: var(--olive); font-weight: 800; }
+  .summary {
+    background: var(--olive-soft);
+    border: 1px solid var(--olive-line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 0 0 14px;
+  }
+  .summary ul { margin: 0; }
+  .summary strong { color: var(--olive-dark); }
+  .table-wrap { margin: 0 0 12px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 13px;
+    color: var(--faint);
+    padding: 0 0 6px;
+  }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+  }
+  thead th {
+    background: var(--olive-soft);
+    color: var(--olive-dark);
+    font-weight: 800;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+  tbody th { font-weight: 700; white-space: nowrap; }
+  @media (max-width: 640px) {
+    table, thead, tbody, tr, th, td { display: block; width: 100%; }
+    thead { display: none; }
+    table { border: none; }
+    tbody tr {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin: 0 0 10px;
+      overflow: hidden;
+    }
+    tbody tr:last-child { margin-bottom: 0; }
+    tbody th, tbody td {
+      border: none;
+      border-bottom: 1px solid var(--line);
+      padding: 8px 12px;
+    }
+    tbody tr > :last-child { border-bottom: none; }
+    tbody th {
+      background: var(--olive-soft);
+      color: var(--olive-dark);
+      white-space: normal;
+      font-size: 14px;
+    }
+    tbody td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--faint);
+      margin-bottom: 2px;
+    }
+    tbody td:empty { display: none; }
+  }
+  .note {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-line);
+    color: var(--warn-ink);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 12px;
+  }
+  .contact-mail {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--olive);
+    color: #FFFFFF;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 15.5px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .contact-mail { color: #12150F; }
+  }
+  .contact-mail:hover { background: var(--olive-dark); color: #FFFFFF; }
+  footer.page-foot {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 4px 16px 48px;
+    color: var(--faint);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  footer.page-foot p { margin: 0 0 6px; }
+  footer.page-foot a { color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="brand"><span class="brand-mark" aria-hidden="true">W2E</span>뭐먹지 · what2eat</span>
+    <h1>개인정보처리방침</h1>
+    <p class="hero-sub">뭐먹지(what2eat) Android 앱이 정보를 어떻게 다루는지 안내합니다.<br>회원가입·로그인이 없고, 운영 서버가 없습니다.</p>
+    <ul class="meta">
+      <li><strong>시행일</strong> 2026년 12월 26일</li>
+      <li><strong>버전</strong> 3.0.1 (versionCode 4)</li>
+      <li><strong>패키지명</strong> <code>com.jayden_west.what2eat</code></li>
+      <li><strong>문의</strong> <a href="mailto:sconee9@naver.com" style="color:#fff">sconee9@naver.com</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <nav class="toc" aria-label="목차">
+    <h2>목차</h2>
+    <ol>
+      <li><a href="#s1">한눈에 보는 요약</a></li>
+      <li><a href="#s2">수집하지 않는 정보</a></li>
+      <li><a href="#s3">휴대폰 안에만 저장되는 정보</a></li>
+      <li><a href="#s4">위치 정보의 이용</a></li>
+      <li><a href="#s5">외부 앱·웹사이트 연결</a></li>
+      <li><a href="#s6">제3자 제공·판매·광고</a></li>
+      <li><a href="#s7">아동의 개인정보</a></li>
+      <li><a href="#s8">이용자의 권리와 삭제 방법</a></li>
+      <li><a href="#s9">데이터 보안</a></li>
+      <li><a href="#s10">방침의 변경</a></li>
+      <li><a href="#s11">문의</a></li>
+    </ol>
+  </nav>
+
+  <section class="card" id="s1">
+    <h2><span class="num">1.</span>한눈에 보는 요약</h2>
+    <div class="summary">
+      <ul>
+        <li>뭐먹지는 <strong>독립적으로 운영되는 메뉴 추천 앱</strong>이며, <strong>회원가입·로그인이 없고 운영 서버가 없습니다.</strong></li>
+        <li><strong>언급된 배달·지도·쇼핑·SNS 서비스와 제휴·후원·공식 연동 관계가 없습니다.</strong> 각 서비스명과 상표는 해당 권리자의 소유입니다. 모든 외부 버튼은 해당 서비스의 공개 검색 페이지·홈페이지로 이동하는 링크일 뿐입니다.</li>
+        <li>찜한 메뉴, 최근 고른 메뉴, 내가 추가한 메뉴, 화면 테마 설정은 <strong>이용자의 휴대폰 안에만 저장</strong>됩니다. 개발자나 제3자에게 전송되지 않습니다.</li>
+        <li>위치 정보는 이용자가 <strong>버튼을 누르고 인앱 안내에서 ‘동의하고 계속’을 고른 뒤에만</strong> 읽고, Google Maps 검색 링크에 좌표를 넣는 데에만 씁니다. <strong>개발자 서버로 저장·전송하지 않으며</strong>, 좌표는 휴대폰 안에만 남습니다(이용자가 ‘위치 해제’를 누르면 즉시 삭제).</li>
+        <li>광고 없음, 결제 없음, 광고 ID 사용 없음. 앱이 수집·판매하는 개인정보가 없습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="s2">
+    <h2><span class="num">2.</span>수집하지 않는 정보</h2>
+    <p>뭐먹지는 다음 정보를 <strong>수집하지 않습니다.</strong></p>
+    <ul>
+      <li>이름, 전화번호, 이메일 주소, 생년월일 등 계정 정보 (계정 기능 자체가 없음)</li>
+      <li>주소록, 사진, 파일, 마이크, 카메라, 문자 메시지</li>
+      <li>광고 식별자(광고 ID), 기기 고유 식별자</li>
+      <li>앱 사용 기록을 서버로 보내는 분석·통계 (현재 없음)</li>
+    </ul>
+    <p>앱이 사용하는 시스템 권한은 <strong>위치 권한(대략·정확한 위치, 앱 사용 중에만)</strong> 뿐입니다.
+      이전 버전(V1.0)에 포함되어 있던 <code>SYSTEM_ALERT_WINDOW</code>(다른 앱 위에 표시), 외부 저장소 읽기/쓰기, <code>DUMP</code> 권한은 v2.0부터 차단했고 v3.0에서도 유지합니다.</p>
+  </section>
+
+  <section class="card" id="s3">
+    <h2><span class="num">3.</span>휴대폰 안에만 저장되는 정보</h2>
+    <p>아래 정보는 앱의 로컬 저장 공간(Android의 AsyncStorage)에만 남으며, <strong>어떤 서버로도 전송되지 않습니다.</strong></p>
+    <div class="table-wrap">
+      <table>
+        <caption>기기에만 저장되는 항목과 지우는 방법</caption>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">보관 위치</th><th scope="col">지우는 방법</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">찜한 메뉴</th>
+            <td data-label="내용">이용자가 하트를 누른 메뉴의 번호</td>
+            <td data-label="보관 위치">휴대폰 안</td>
+            <td data-label="지우는 방법">하트를 다시 누르기 / 앱 데이터 삭제</td>
+          </tr>
+          <tr>
+            <th scope="row">최근 고른 메뉴</th>
+            <td data-label="내용">룰렛·메뉴 열기로 기록된 최근 15건 (메뉴 이름·시간대·시각)</td>
+            <td data-label="보관 위치">휴대폰 안</td>
+            <td data-label="지우는 방법">저장 탭 → ‘기록 지우기’</td>
+          </tr>
+          <tr>
+            <th scope="row">내가 추가한 메뉴</th>
+            <td data-label="내용">이름·시간대·카테고리·상황 태그·한 줄 메모</td>
+            <td data-label="보관 위치">휴대폰 안</td>
+            <td data-label="지우는 방법">저장 탭 → ‘내가 추가한 메뉴’ → ‘삭제’</td>
+          </tr>
+          <tr>
+            <th scope="row">내 위치 좌표</th>
+            <td data-label="내용">위도·경도 (이용자가 위치 기능을 켠 경우에만)</td>
+            <td data-label="보관 위치">휴대폰 안</td>
+            <td data-label="지우는 방법">저장 탭 또는 상세 화면 → ‘위치 해제’</td>
+          </tr>
+          <tr>
+            <th scope="row">화면 테마 설정</th>
+            <td data-label="내용">라이트·다크·시스템 선택값 (저장 키 <code>w2e_theme</code>)</td>
+            <td data-label="보관 위치">휴대폰 안</td>
+            <td data-label="지우는 방법">저장 탭 → 화면 테마 → ‘라이트’ 선택 / 앱 데이터 삭제</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>앱을 삭제하거나 휴대폰 설정에서 <strong>앱 데이터를 삭제</strong>하면 위 정보가 모두 지워집니다. 개발자는 이 정보에 접근할 수 없고, 백업 서버도 없습니다.</p>
+  </section>
+
+  <section class="card" id="s4">
+    <h2><span class="num">4.</span>위치 정보의 이용</h2>
+    <ul>
+      <li><strong>요청 시점</strong>: 앱을 켤 때 자동으로 요청하지 않습니다. 저장 탭의 <strong>‘위치 권한 요청하기’</strong> 또는 메뉴 상세 화면의 <strong>‘내 위치 사용’</strong> 버튼을 누르면, <strong>시스템 권한 창이 뜨기 직전에 인앱 안내</strong>를 먼저 보여 줍니다.</li>
+      <li><strong>인앱 안내 문구</strong>: “현재 위치는 주변 맛집 검색 링크(Google Maps)에만 쓰이며, 개발자 서버로 저장·전송되지 않습니다. 이동 시 Google Maps로 좌표가 전달됩니다.” — 이용자가 <strong>‘동의하고 계속’</strong>을 고른 경우에만 시스템 위치 권한 창이 뜹니다.</li>
+      <li><strong>이용 목적</strong>: 메뉴 상세의 ‘Google Maps’ 링크에 위도·경도 좌표를 붙여, 지도가 <strong>이용자 주변의 맛집을 기준으로</strong> 열리게 하는 데에만 씁니다.</li>
+      <li><strong>전송 여부</strong>: 읽은 좌표를 개발자 서버나 제3자에게 보내지 않습니다. 좌표는 휴대폰 안에만 저장됩니다. 다만 이용자가 Google Maps 링크를 눌러 지도 앱/웹 페이지로 이동하면, 그 주소에 포함된 좌표가 Google로 전달되며 그때부터는 <strong>Google의 개인정보처리방침</strong>이 적용됩니다.</li>
+      <li><strong>거부해도 이용 가능</strong>: 위치 권한을 거부하거나 인앱 안내에서 ‘취소’를 고르거나 위치 기능을 꺼 두어도 앱의 모든 기능(룰렛, 필터, 레시피·맛집·밀키트 링크)은 그대로 동작합니다. 이때 Google Maps는 좌표 없이 일반 검색 링크로 열립니다.</li>
+      <li><strong>권한 철회</strong>: 휴대폰 설정 → 애플리케이션 → 뭐먹지 → 권한 → 위치에서 언제든 끌 수 있습니다. 앱 안의 ‘위치 해제’를 누르면 저장된 좌표가 삭제됩니다.</li>
+      <li><strong>백그라운드 위치</strong>: 사용하지 않습니다. 앱을 사용 중일 때(전경)만 위치를 읽습니다.</li>
+      <li><strong>국내 위치정보법</strong>: 위치정보는 이용자 단말기 안에서만 처리되며 사업자 서버로 전송·보관하지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s5">
+    <h2><span class="num">5.</span>외부 앱·웹사이트 연결</h2>
+    <p>메뉴 상세 화면의 버튼을 누르면 아래 외부 서비스로 이동합니다. 뭐먹지는 <strong>검색어(메뉴 이름)와 필요한 경우 공백을 뺀 해시태그</strong>를 링크 주소에 넣어 전달하며, Google Maps에는 위 4장의 방식으로 위치 좌표가 함께 들어갈 수 있습니다. 그 밖의 개인정보를 넘기지 않습니다. 버튼을 누르지 않은 상태에서 외부 서비스로 정보가 전달되는 일은 없습니다.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>메뉴 상세 화면에서 이동할 수 있는 외부 서비스</caption>
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">서비스</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">레시피 영상</th><td data-label="서비스">Instagram, TikTok, Facebook, YouTube Shorts</td></tr>
+          <tr><th scope="row">지도</th><td data-label="서비스">Google Maps, 네이버지도, 카카오맵</td></tr>
+          <tr><th scope="row">배달</th><td data-label="서비스">배달의민족, 쿠팡이츠, Uber Eats</td></tr>
+          <tr><th scope="row">밀키트·쇼핑</th><td data-label="서비스">마켓컬리, 쿠팡, 네이버 쇼핑, 네이버 스토어</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>각 서비스로 이동하면 그 서비스의 <strong>이용약관 및 개인정보처리방침</strong>이 적용됩니다. 뭐먹지는 이들 서비스의 개인정보 처리에 관여하지 않으며, <strong>어떤 서비스와도 제휴·후원·공식 연동 관계가 없습니다.</strong></li>
+      <li>뭐먹지는 <strong>비공식 앱 스킴(딥링크)을 사용하지 않습니다.</strong> 배달의민족·쿠팡이츠는 각 서비스의 공개 홈페이지로, Uber Eats는 공개 검색 페이지로 연결하며, 같은 줄의 <strong>‘Play 스토어’ 보조 버튼</strong>과 열지 못했을 때의 자동 폴백으로 해당 앱의 <strong>Google Play 스토어 상품 페이지</strong>가 열립니다. 주소를 열지 못하면 Play 스토어로 넘어갑니다.</li>
+      <li>YouTube Shorts 버튼은 Shorts 전용 검색 필터(<code>sp=EgIYAQ%3D%3D</code>)가 붙은 YouTube 검색 링크로 이동합니다.</li>
+      <li>Facebook은 검색 결과를 보려면 로그인이 필요합니다. 네이버 쇼핑·네이버 스토어는 로그인 없이 열리는 네이버 모바일 검색 결과(<code>m.search.naver.com</code>, <code>where=shopping</code>)로 연결합니다.</li>
+      <li>외부 앱에서 이용자가 입력하는 주문·검색·로그인 정보는 뭐먹지를 거치지 않고 해당 서비스가 직접 처리합니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s6">
+    <h2><span class="num">6.</span>제3자 제공·판매·광고</h2>
+    <ul>
+      <li>뭐먹지는 개인정보를 수집하지 않으므로 <strong>제3자에게 제공하거나 판매하지 않습니다.</strong></li>
+      <li><strong>광고를 게재하지 않으며</strong>, 광고 ID를 사용하지 않습니다.</li>
+      <li><strong>인앱 결제가 없습니다.</strong> 앱과 모든 기능은 무료입니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s7">
+    <h2><span class="num">7.</span>아동의 개인정보</h2>
+    <p>뭐먹지는 만 13세 미만 아동을 주 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다. 계정 기능이 없고 서버 수집이 없으므로 아동이 이용해도 개인정보가 개발자에게 전달되지 않습니다.</p>
+  </section>
+
+  <section class="card" id="s8">
+    <h2><span class="num">8.</span>이용자의 권리와 삭제 방법</h2>
+    <p>이용자는 언제든 아래 방법으로 휴대폰에 저장된 정보를 확인·삭제할 수 있습니다.</p>
+    <ol>
+      <li><strong>찜</strong>: 저장 탭 → 찜한 메뉴 목록에서 하트를 누르거나, 메뉴 상세에서 ‘찜한 메뉴’를 다시 누릅니다.</li>
+      <li><strong>최근 기록</strong>: 저장 탭 → 최근 고른 메뉴 옆 <strong>‘기록 지우기’</strong> (한 번 더 누르면 삭제).</li>
+      <li><strong>내가 추가한 메뉴</strong>: 저장 탭 → 내가 추가한 메뉴 → <strong>‘삭제’</strong>.</li>
+      <li><strong>위치 좌표</strong>: 저장 탭 또는 상세 화면 → <strong>‘위치 초기화’ / ‘위치 해제’</strong>, 또는 휴대폰 설정에서 위치 권한 끄기.</li>
+      <li><strong>화면 테마 설정</strong>: 저장 탭 → 화면 테마 → ‘라이트’ 선택(기본값으로 되돌림).</li>
+      <li><strong>전체 삭제</strong>: 뭐먹지 앱을 삭제하거나, 휴대폰 설정 → 애플리케이션 → 뭐먹지 → 저장공간 → <strong>데이터 삭제</strong>.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="s9">
+    <h2><span class="num">9.</span>데이터 보안</h2>
+    <ul>
+      <li>앱은 자체 서버를 운영하지 않으므로, 이용자의 정보가 인터넷으로 전송·보관되는 일이 없습니다.</li>
+      <li>앱이 권한을 최소화했습니다(위치 권한 외 불필요한 권한 차단).</li>
+      <li>외부 링크는 Android 시스템의 기본 방식으로 열며, 앱이 다른 앱의 정보를 읽지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s10">
+    <h2><span class="num">10.</span>방침의 변경</h2>
+    <ul>
+      <li>앱 기능이 바뀌어(예: 계정·클라우드 동기화·광고·제휴 링크 도입) 이 방침의 내용이 달라지면, 개정 내용과 시행일을 이 문서에 명시하고 <strong>앱 업데이트 및 스토어 등록정보</strong>를 통해 알립니다.</li>
+      <li>개정된 방침은 이 페이지에 게시된 날부터 효력이 발생합니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s11">
+    <h2><span class="num">11.</span>문의</h2>
+    <p>이 개인정보처리방침 또는 뭐먹지의 개인정보 처리에 관한 문의는 아래로 보내 주세요.</p>
+    <p><a class="contact-mail" href="mailto:sconee9@naver.com">sconee9@naver.com</a></p>
+  </section>
+</main>
+
+<footer class="page-foot">
+  <p>뭐먹지(what2eat) · 패키지명 <code>com.jayden_west.what2eat</code> · 버전 3.0.1 (versionCode 4)</p>
+  <p>시행일 2026년 12월 26일. 이 페이지는 로그인 없이 누구나 열람할 수 있습니다.</p>
+  <p>같은 내용을 앱 안 <strong>저장 탭 → 개인정보처리방침</strong>에서도 볼 수 있습니다.</p>
+</footer>
+</body>
+</html>
