@@ -227,6 +227,9 @@
     white-space: nowrap;
   }
   tbody th { font-weight: 700; white-space: nowrap; }
+  @media (min-width: 641px) {
+    tbody td[data-label="보관 위치"] { white-space: nowrap; width: 1%; }
+  }
   @media (max-width: 640px) {
     table, thead, tbody, tr, th, td { display: block; width: 100%; }
     thead { display: none; }
